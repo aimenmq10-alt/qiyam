@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>قيم وحياة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --gold-dark: #8B6914;
+      --deep: #0D1117;
+      --deep-2: #161B22;
+      --deep-3: #1F2937;
+      --text: #F0EAD6;
+      --text-muted: #A89A72;
+      --accent: #2D6A4F;
+      --accent-light: #52B788;
+      --crimson: #8B1A1A;
+      --crimson-light: #C0392B;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--deep);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ─── ORNAMENTAL BG ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 0%, rgba(201,168,76,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 80% 100%, rgba(45,106,79,0.07) 0%, transparent 60%),
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 40px,
+          rgba(201,168,76,0.015) 40px,
+          rgba(201,168,76,0.015) 41px
+        );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .header-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #0D1117 0%, #161B22 40%, #0f1c15 100%);
+    }
+
+    .header-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.12;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cpath d='M50 5 L95 27.5 L95 72.5 L50 95 L5 72.5 L5 27.5 Z' fill='none' stroke='%23C9A84C' stroke-width='0.5'/%3E%3Cpath d='M50 20 L80 35 L80 65 L50 80 L20 65 L20 35 Z' fill='none' stroke='%23C9A84C' stroke-width='0.5'/%3E%3Cpath d='M50 35 L65 42.5 L65 57.5 L50 65 L35 57.5 L35 42.5 Z' fill='none' stroke='%23C9A84C' stroke-width='0.5'/%3E%3Ccircle cx='50' cy='50' r='3' fill='%23C9A84C' opacity='0.4'/%3E%3C/svg%3E");
+      background-size: 100px 100px;
+    }
+
+    .header-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: pulse-glow 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      50% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.7; }
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 2;
+      animation: fadeInDown 1.2s ease forwards;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .ornament {
+      font-family: 'Amiri', serif;
+      font-size: 2rem;
+      color: var(--gold);
+      letter-spacing: 0.3em;
+      margin-bottom: 0.5rem;
+      opacity: 0.8;
+    }
+
+    .site-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(4rem, 10vw, 8rem);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1;
+      text-shadow: 0 0 80px rgba(201,168,76,0.3);
+    }
+
+    .site-title span {
+      color: var(--gold);
+      display: block;
+    }
+
+    .site-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-top: 1.5rem;
+      letter-spacing: 0.15em;
+      font-weight: 300;
+    }
+
+    .gold-divider {
+      width: 200px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 2rem auto;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      animation: bounce 2s infinite;
+      z-index: 2;
+    }
+
+    .scroll-hint::after {
+      content: '↓';
+      font-size: 1.4rem;
+      color: var(--gold);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13,17,23,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      padding: 0 2rem;
+    }
+
+    .nav-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      gap: 1rem;
+    }
+
+    .nav-logo {
+      font-family: 'Amiri', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2rem;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.78rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+      background: rgba(201,168,76,0.1);
+    }
+
+    /* ─── SECTION TITLE ─── */
+    .section-heading {
+      text-align: center;
+      padding: 5rem 2rem 3rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-heading h2 {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-heading p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      font-weight: 300;
+    }
+
+    /* ─── GRID ─── */
+    .branches-grid {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 2rem 6rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─── BRANCH CARD ─── */
+    .branch-card {
+      background: linear-gradient(145deg, var(--deep-2), var(--deep-3));
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+      animation: cardReveal 0.6s ease both;
+    }
+
+    .branch-card:nth-child(1)  { animation-delay: 0.05s; }
+    .branch-card:nth-child(2)  { animation-delay: 0.1s; }
+    .branch-card:nth-child(3)  { animation-delay: 0.15s; }
+    .branch-card:nth-child(4)  { animation-delay: 0.2s; }
+    .branch-card:nth-child(5)  { animation-delay: 0.25s; }
+    .branch-card:nth-child(6)  { animation-delay: 0.3s; }
+    .branch-card:nth-child(7)  { animation-delay: 0.35s; }
+    .branch-card:nth-child(8)  { animation-delay: 0.4s; }
+    .branch-card:nth-child(9)  { animation-delay: 0.45s; }
+    .branch-card:nth-child(10) { animation-delay: 0.5s; }
+    .branch-card:nth-child(11) { animation-delay: 0.55s; }
+
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .branch-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,168,76,0.4);
+      border-color: rgba(201,168,76,0.4);
+    }
+
+    /* CARD HEADER STRIPE */
+    .card-stripe {
+      height: 4px;
+      background: var(--card-color, var(--gold));
+    }
+
+    /* CARD ICON ZONE */
+    .card-icon-zone {
+      background: rgba(0,0,0,0.2);
+      padding: 1.8rem 1.5rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .card-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--card-color, var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .card-number {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      letter-spacing: 0.1em;
+    }
+
+    .card-title-block h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    /* CARD BODY */
+    .card-body {
+      padding: 1.2rem 1.5rem;
+    }
+
+    .card-description {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+      font-weight: 300;
+    }
+
+    /* MEDIA ZONE */
+    .media-zone {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+
+    /* Image upload area */
+    .media-slot {
+      border: 1.5px dashed rgba(201,168,76,0.3);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: rgba(0,0,0,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .media-slot:hover {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.05);
+    }
+
+    .media-slot input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .media-slot-icon {
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .media-slot-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .media-slot-text strong {
+      color: var(--gold);
+      display: block;
+      font-size: 0.82rem;
+    }
+
+    /* Preview image inside card */
+    .img-preview {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: none;
+    }
+
+    /* Video input */
+    .video-input-wrap {
+      position: relative;
+    }
+
+    .video-url-input {
+      width: 100%;
+      background: rgba(0,0,0,0.3);
+      border: 1.5px dashed rgba(201,168,76,0.3);
+      border-radius: 10px;
+      padding: 0.7rem 1rem;
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.82rem;
+      direction: rtl;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .video-url-input:focus {
+      border-color: var(--gold);
+    }
+
+    .video-url-input::placeholder {
+      color: var(--text-muted);
+      opacity: 0.7;
+    }
+
+    .video-preview-wrap {
+      margin-top: 0.6rem;
+      border-radius: 10px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .video-preview-wrap iframe {
+      width: 100%;
+      height: 160px;
+      border: none;
+      border-radius: 10px;
+    }
+
+    /* Link input */
+    .link-zone {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .link-input {
+      flex: 1;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 8px;
+      padding: 0.55rem 0.9rem;
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.82rem;
+      direction: ltr;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .link-input:focus {
+      border-color: var(--gold);
+    }
+
+    .link-input::placeholder {
+      color: var(--text-muted);
+      opacity: 0.6;
+    }
+
+    .link-btn {
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--gold);
+      border-radius: 8px;
+      padding: 0.55rem 0.9rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+      font-family: 'Cairo', sans-serif;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .link-btn:hover {
+      background: rgba(201,168,76,0.3);
+      color: var(--gold-light);
+    }
+
+    /* CARD FOOTER */
+    .card-footer {
+      border-top: 1px solid rgba(201,168,76,0.1);
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-footer-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      opacity: 0.7;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-light);
+      box-shadow: 0 0 6px var(--accent-light);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 3rem 2rem;
+      border-top: 1px solid rgba(201,168,76,0.1);
+    }
+
+    .footer-logo {
+      font-family: 'Amiri', serif;
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-text {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 300;
+    }
+
+    /* ─── TOAST ─── */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--deep-3);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 0.7rem 1.5rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      opacity: 0;
+      transition: all 0.3s;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .branches-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .nav-links { display: none; }
+      .section-heading { padding: 3rem 1.5rem 2rem; }
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--deep); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+  </style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<header>
+  <div class="header-bg"></div>
+  <div class="header-pattern"></div>
+  <div class="header-glow"></div>
+  <div class="header-content">
+    <div class="ornament">✦ ✦ ✦</div>
+    <h1 class="site-title">
+      قيم<span>وحياة</span>
+    </h1>
+    <div class="gold-divider"></div>
+    <p class="site-subtitle">منصة تفاعلية لاستكشاف القيم الإنسانية والحضارية</p>
+  </div>
+  <div class="scroll-hint">استكشف الفروع</div>
+</header>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div class="nav-inner">
+    <span class="nav-logo">قيم وحياة</span>
+    <div class="nav-links">
+      <a href="#branch-1">الانتماء</a>
+      <a href="#branch-2">العروبة</a>
+      <a href="#branch-3">الولاء</a>
+      <a href="#branch-4">التسامح</a>
+      <a href="#branch-5">التطوير</a>
+      <a href="#branch-6">الحياة</a>
+      <a href="#branch-7">الاستدامة</a>
+      <a href="#branch-8">الإعلام</a>
+      <a href="#branch-9">التقنية</a>
+      <a href="#branch-10">المعمار</a>
+      <a href="#branch-11">الابتكار</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ SECTION HEADING ═══ -->
+<div class="section-heading">
+  <h2>الفروع الأحد عشر</h2>
+  <p>أضف صورة، مقطعاً مرئياً، ورابطاً لكل فرع من الفروع أدناه</p>
+</div>
+
+<!-- ═══ GRID ═══ -->
+<div class="branches-grid">
+
+  <!-- ─── 1 الانتماء القومي ─── -->
+  <div class="branch-card" id="branch-1" style="--card-color: #C9A84C;">
+    <div class="card-stripe"></div>
+    <div class="card-icon-zone">
+      <div class="card-icon">🏴</div>
+      <div class="card-title-block">
+        <div class="card-number">الفرع الأول</div>
+        <h3>الانتماء القومي</h3>
+      </div>
+    </div>
+    <div class="card-body">
+      <p class="card-description">تعزيز الهوية الوطنية والشعور بالانتماء إلى الوطن والأرض والتاريخ المشترك.</p>
+      <div class="media-zone">
+        <!-- Image -->
+        <div class="media-slot" onclick="triggerFile(this)">
+          <input type="file" accept="image/*" onchange="previewImg(this)"/>
+          <span class="media-slot-icon">🖼️</span>
+          <div class="media-slot-text">
+            <strong>أضف صورة</strong>
+            اضغط لتحميل صورة من جهازك
+          </div>
+        </div>
+        <img class="img-preview" alt="صورة الفرع"/>
+        <!-- Video -->
+        <input class="video-url-input" type="text" placeholder="أدخل رابط يوتيوب أو فيميو..." oninput="previewVideo(this)"/>
+        <div class="video-preview-wrap"><iframe allowfullscreen></iframe></div>
+      </div>
+      <div class="link-zone">
+        <input class="link-input" type="url" placeholder="https://example.com" id="link-1"/>
+        <a class="link-btn" onclick="openLink('link-1')">🔗 افتح</a>
+      </div>
+    </div>
+    <div class="card-footer">
+      <span class="card-footer-label">الانتماء القومي</span>
+      <div class="status-dot"></div>
+    </div>
+  </div>
+
+  <!-- ─── 2 العروبة هوية ─── -->
+  <div class="branch-card" id="branch-2" style="--card-color: #2D6A4F;">
+    <div class="card-stripe"></div>
+    <div class="card-icon-zone">
+      <div class="card-icon">🌙</div>
+      <div class="card-title-block">
+        <div class="card-number">الفرع الثاني</div>
+        <h3>العروبة هوية</h3>
+      </div>
+    </div>
+    <div class="card-body">
+      <p class="card-description">العروبة لغةً وثقافةً وحضارةً؛ جوهر الهوية العربية الجامعة عبر الأجيال.</p>
+      <div class="media-zone">
+        <div class="media-slot" onclick="triggerFile(this)">
+          <input type="file" accept="image/*" onchange="previewImg(this)"/>
+          <span class="media-slot-icon">🖼️</span>
+          <div class="media-slot-text"><strong>أضف صورة</strong>اضغط لتحميل صورة من جهازك</div>
+        </div>
+        <img class="img-preview" alt="صورة الفرع"/>
+        <input class="video-url-input" type="text" placeholder="أدخل رابط يوتيوب أو فيميو..." oninput="previewVideo(this)"/>
+        <div class="video-preview-wrap"><iframe allowfullscreen></iframe></div>
+      </div>
+      <div class="link-zone">
+        <input class="link-input" type="url" placeholder="https://example.com" id="link-2"/>
+        <a class="link-btn" onclick="openLink('link-2')">🔗 افتح</a>
+      </div>
+    </div>
+    <div class="card-footer">
+      <span class="card-footer-label">العروبة هوية</span>
+      <div class="status-dot"></div>
+    </div>
+  </div>
+
+  <!-- ─── 3 الولاء ─── -->
+  <div class="branch-card" id="branch-3" style="--card-color: #8B1A1A;">
+    <div class="card-stripe"></div>
+    <div class="card-icon-zone">
+      <div class="card-icon">❤️</div>
+      <div class="card-title-block">
+        <div class="card-number">الفرع الثالث</div>
+        <h3>الولاء</h3>
+      </div>
+    </div>
+    <div class="card-body">
+      <p class="card-description">الوفاء والإخلاص للوطن والمبادئ والإنسانية، ركيزة الثقة في المجتمعات الراسخة.</p>
+      <div class="media-zone">
+        <div class="media-slot" onclick="triggerFile(this)">
+          <input type="file" accept="image/*" onchange="previewImg(this)"/>
+          <span class="media-slot-icon">🖼️</span>
+          <div class="media-slot-text"><strong>أضف صورة</strong>اضغط لتحميل صورة من جهازك</div>
+        </div>
+        <img class="img-preview" alt="صورة الفرع"/>
+        <input class="video-url-input" type="text" placeholder="أدخل رابط يوتيوب أو فيميو..." oninput="previewVideo(this)"/>
+        <div class="video-preview-wrap"><iframe allowfullscreen></iframe></div>
+      </div>
+      <div class="link-zone">
+        <input class="link-input" type="url" placeholder="https://example.com" id="link-3"/>
+        <a class="link-btn" onclick="openLink('link-3')">🔗 افتح</a>
+      </div>
+    </div>
+    <div class="card-footer">
+      <span class="card-footer-label">الولاء</span>
+      <div class="status-dot"></div>
+    </div>
+  </div>
+
+  <!-- ─── 4 التسامح والوئام ─── -->
+  <div class="branch-card" id="branch-4" style="--card-color: #6B5B95;">
+    <div class="card-stripe"></div>
+    <div class="card-icon-zone">
+      <div class="card-icon">🕊️</div>
+      <div class="card-title-block">
+        <div class="card-number">الفرع الرابع</div>
+        <h3>التسامح والوئام</h3>
+      </div>
+    </div>
+    <div class="card-body">
+      <p class="card-description">قبول الآخر وتقدير التنوع وبناء جسور التعايش والسلام بين بني البشر.</p>
+      <div class="media-zone">
+        <div class="media-slot" onclick="triggerFile(this)">
+          <input type="file" accept="image/*" onchange="previewImg(this)"/>
+          <span class="media-slot-icon">🖼️</span>
+          <div class="media-slot-text"><strong>أضف صورة</strong>اضغط لتحميل صورة من جهازك</div>
+        </div>
+        <img class="img-preview" alt="صورة الفرع"/>
+        <input class="video-url-input" type="text" placeholder="أدخل رابط يوتيوب أو فيميو..." oninput="previewVideo(this)"/>
+        <div class="video-preview-wrap"><iframe allowfullscreen></iframe></div>
+      </div>
+      <div class="link-zone">
+        <input class="link-input" type="url" placeholder="https://example.com" id="link-4"/>
+        <a class="link-btn" onclick="openLink('link-4')">🔗 افتح</a>
+      </div>
+    </div>
+    <div class="card-footer">
+      <span class="card-footer-label">التسامح والوئام</span>
+      <div class="status-dot"></div>
+    </div>
+  </div>
+
+  <!-- ─── 5 التطوير الشخصي ─── -->
+  <div class="branch-card" id="branch-5" style="--card-color: #E07B39;">
+    <div class="card-stripe"></div>
+    <div class="card-icon-zone">
+      <div class="card-icon">🌱</div>
+      <div class="card-title-block">
+        <div class="card-number">الفرع الخامس</div>
+        <h3>التطوير الشخصي</h3>
+      </div>
+    </div>
+    <div class="card-body">
+      <p class="card-description">النمو المستمر في المهارات والمعرفة والشخصية نحو تحقيق أعلى إمكانيات الإنسان.</p>
+      <div class="media-zone">
+        <div class="media-slot" onclick="triggerFile(this)">
+          <input type="file" accept="image/*" onchange="previewImg(this)"/>
+          <span class="media-slot-icon">🖼️</span>
+          <div class="media-slot-text"><strong>أضف صورة</strong>اضغط لتحميل صورة من جهازك</div>
+        </div>
+        <img class="img-preview" alt="صورة الفرع"/>
+        <input class="video-url-input" type="text" placeholder="أدخل رابط يوتيوب أو فيميو..." oninput="previewVideo(this)"/>
+        <div class="video-preview-wrap"><iframe allowfullscreen></iframe></div>
+      </div>
+      <div class="link-zone">
+        <input class="link-input" type="url" placeholder="https://example.com" id="link-5"/>
+        <a class="link-btn" onclick="openLink('link-5')">🔗 افتح</a>
+      </div>
+    </div>
+    <div class="card-footer">
+      <span class="card-footer-label">التطوير الشخصي</span>
+      <div class="status-dot"></div>
+    </div>
+  </div>
+
+  <!-- ─── 6 الحياة السليمة ─── -->
+  <div class="branch-card" id="branch-6" style="--card-color: #52B788;">
+    <div class="card-stripe"></div>
+    <div class="card-icon-zone">
+      <div class="card-icon">💚</div>
+      <div class="card-title-block">
+        <div class="card-number">الفرع السادس</div>
+        <h3>الحياة السليمة</h3>
+      </div>
+    </div>
+    <div class="card-body">
+      <p class="card-description">الصحة الجسدية والنفسية والغذاء المتوازن وأسلوب الحياة الصحي للفرد والمجتمع.</p>
+      <div class="media-zone">
+        <div class="media-slot" onclick="triggerFile(this)">
+          <input type="file" accept="image/*" onchange="previewImg(this)"/>
+          <span class="media-slot-icon">🖼️</span>
+          <div class="media-slot-text"><strong>أضف صورة</strong>اضغط لتحميل صورة من جهازك</div>
+        </div>
+        <img class="img-preview" alt="صورة الفرع"/>
+        <input class="video-url-input" type="text" placeholder="أدخل رابط يوتيوب أو فيميو..." oninput="previewVideo(this)"/>
+        <div class="video-preview-wrap"><iframe allowfullscreen></iframe></div>
+      </div>
+      <div class="link-zone">
+        <input class="link-input" type="url" placeholder="https://example.com" id="link-6"/>
+        <a class="link-btn" onclick="openLink('link-6')">🔗 افتح</a>
+      </div>
+    </div>
+    <div class="card-footer">
+      <span class="card-footer-label">الحياة السليمة</span>
+      <div class="status-dot"></div>
+    </div>
+  </div>
+
+  <!-- ─── 7 الاستدامة البيئية ─── -->
+  <div class="branch-card" id="branch-7" style="--card-color: #2D6A4F;">
+    <div class="card-stripe"></div>
+    <div class="card-icon-zone">
+      <div class="card-icon">🌍</div>
+      <div class="card-title-block">
+        <div class="card-number">الفرع السابع</div>
+        <h3>الاستدامة البيئية</h3>
+      </div>
+    </div>
+    <div class="card-body">
+      <p class="card-description">المسؤولية تجاه الكوكب وصون الموارد الطبيعية لضمان مستقبل أخضر للأجيال القادمة.</p>
+      <div class="media-zone">
+        <div class="media-slot" onclick="triggerFile(this)">
+          <input type="file" accept="image/*" onchange="previewImg(this)"/>
+          <span class="media-slot-icon">🖼️</span>
+          <div class="media-slot-text"><strong>أضف صورة</strong>اضغط لتحميل صورة من جهازك</div>
+        </div>
+        <img class="img-preview" alt="صورة الفرع"/>
+        <input class="video-url-input" type="text" placeholder="أدخل رابط يوتيوب أو فيميو..." oninput="previewVideo(this)"/>
+        <div class="video-preview-wrap"><iframe allowfullscreen></iframe></div>
+      </div>
+      <div class="link-zone">
+        <input class="link-input" type="url" placeholder="https://example.com" id="link-7"/>
+        <a class="link-btn" onclick="openLink('link-7')">🔗 افتح</a>
+      </div>
+    </div>
+    <div class="card-footer">
+      <span class="card-footer-label">الاستدامة البيئية</span>
+      <div class="status-dot"></div>
+    </div>
+  </div>
+
+  <!-- ─── 8 الفهم الإعلامي ─── -->
+  <div class="branch-card" id="branch-8" style="--card-color: #3A86FF;">
+    <div class="card-stripe"></div>
+    <div class="card-icon-zone">
+      <div class="card-icon">📡</div>
+      <div class="card-title-block">
+        <div class="card-number">الفرع الثامن</div>
+        <h3>الفهم الإعلامي</h3>
+      </div>
+    </div>
+    <div class="card-body">
+      <p class="card-description">تنمية الوعي النقدي بالوسائل الإعلامية والقدرة على تحليل المحتوى وتمييز المعلومة الصحيحة.</p>
+      <div class="media-zone">
+        <div class="media-slot" onclick="triggerFile(this)">
+          <input type="file" accept="image/*" onchange="previewImg(this)"/>
+          <span class="media-slot-icon">🖼️</span>
+          <div class="media-slot-text"><strong>أضف صورة</strong>اضغط لتحميل صورة من جهازك</div>
+        </div>
+        <img class="img-preview" alt="صورة الفرع"/>
+        <input class="video-url-input" type="text" placeholder="أدخل رابط يوتيوب أو فيميو..." oninput="previewVideo(this)"/>
+        <div class="video-preview-wrap"><iframe allowfullscreen></iframe></div>
+      </div>
+      <div class="link-zone">
+        <input class="link-input" type="url" placeholder="https://example.com" id="link-8"/>
+        <a class="link-btn" onclick="openLink('link-8')">🔗 افتح</a>
+      </div>
+    </div>
+    <div class="card-footer">
+      <span class="card-footer-label">الفهم الإعلامي</span>
+      <div class="status-dot"></div>
+    </div>
+  </div>
+
+  <!-- ─── 9 التجاوب التقني ─── -->
+  <div class="branch-card" id="branch-9" style="--card-color: #FF6B6B;">
+    <div class="card-stripe"></div>
+    <div class="card-icon-zone">
+      <div class="card-icon">💻</div>
+      <div class="card-title-block">
+        <div class="card-number">الفرع التاسع</div>
+        <h3>التجاوب التقني</h3>
+      </div>
+    </div>
+    <div class="card-body">
+      <p class="card-description">التكيّف مع التحولات الرقمية والتكنولوجية وتوظيف التقنية الحديثة في خدمة الإنسان.</p>
+      <div class="media-zone">
+        <div class="media-slot" onclick="triggerFile(this)">
+          <input type="file" accept="image/*" onchange="previewImg(this)"/>
+          <span class="media-slot-icon">🖼️</span>
+          <div class="media-slot-text"><strong>أضف صورة</strong>اضغط لتحميل صورة من جهازك</div>
+        </div>
+        <img class="img-preview" alt="صورة الفرع"/>
+        <input class="video-url-input" type="text" placeholder="أدخل رابط يوتيوب أو فيميو..." oninput="previewVideo(this)"/>
+        <div class="video-preview-wrap"><iframe allowfullscreen></iframe></div>
+      </div>
+      <div class="link-zone">
+        <input class="link-input" type="url" placeholder="https://example.com" id="link-9"/>
+        <a class="link-btn" onclick="openLink('link-9')">🔗 افتح</a>
+      </div>
+    </div>
+    <div class="card-footer">
+      <span class="card-footer-label">التجاوب التقني</span>
+      <div class="status-dot"></div>
+    </div>
+  </div>
+
+  <!-- ─── 10 الإبداع المعماري ─── -->
+  <div class="branch-card" id="branch-10" style="--card-color: #F4A261;">
+    <div class="card-stripe"></div>
+    <div class="card-icon-zone">
+      <div class="card-icon">🏛️</div>
+      <div class="card-title-block">
+        <div class="card-number">الفرع العاشر</div>
+        <h3>الإبداع المعماري</h3>
+      </div>
+    </div>
+    <div class="card-body">
+      <p class="card-description">العمارة تعبيرٌ عن الهوية وتجليٌ للجمال؛ الإبداع المعماري يوصل الماضي بالحاضر والمستقبل.</p>
+      <div class="media-zone">
+        <div class="media-slot" onclick="triggerFile(this)">
+          <input type="file" accept="image/*" onchange="previewImg(this)"/>
+          <span class="media-slot-icon">🖼️</span>
+          <div class="media-slot-text"><strong>أضف صورة</strong>اضغط لتحميل صورة من جهازك</div>
+        </div>
+        <img class="img-preview" alt="صورة الفرع"/>
+        <input class="video-url-input" type="text" placeholder="أدخل رابط يوتيوب أو فيميو..." oninput="previewVideo(this)"/>
+        <div class="video-preview-wrap"><iframe allowfullscreen></iframe></div>
+      </div>
+      <div class="link-zone">
+        <input class="link-input" type="url" placeholder="https://example.com" id="link-10"/>
+        <a class="link-btn" onclick="openLink('link-10')">🔗 افتح</a>
+      </div>
+    </div>
+    <div class="card-footer">
+      <span class="card-footer-label">الإبداع المعماري</span>
+      <div class="status-dot"></div>
+    </div>
+  </div>
+
+  <!-- ─── 11 الابتكار وريادة المشروعات ─── -->
+  <div class="branch-card" id="branch-11" style="--card-color: #C9A84C;">
+    <div class="card-stripe"></div>
+    <div class="card-icon-zone">
+      <div class="card-icon">🚀</div>
+      <div class="card-title-block">
+        <div class="card-number">الفرع الحادي عشر</div>
+        <h3>الابتكار وريادة المشروعات</h3>
+      </div>
+    </div>
+    <div class="card-body">
+      <p class="card-description">روح المبادرة وتحويل الأفكار إلى مشاريع ناجحة تُسهم في بناء اقتصاد معرفي مزدهر.</p>
+      <div class="media-zone">
+        <div class="media-slot" onclick="triggerFile(this)">
+          <input type="file" accept="image/*" onchange="previewImg(this)"/>
+          <span class="media-slot-icon">🖼️</span>
+          <div class="media-slot-text"><strong>أضف صورة</strong>اضغط لتحميل صورة من جهازك</div>
+        </div>
+        <img class="img-preview" alt="صورة الفرع"/>
+        <input class="video-url-input" type="text" placeholder="أدخل رابط يوتيوب أو فيميو..." oninput="previewVideo(this)"/>
+        <div class="video-preview-wrap"><iframe allowfullscreen></iframe></div>
+      </div>
+      <div class="link-zone">
+        <input class="link-input" type="url" placeholder="https://example.com" id="link-11"/>
+        <a class="link-btn" onclick="openLink('link-11')">🔗 افتح</a>
+      </div>
+    </div>
+    <div class="card-footer">
+      <span class="card-footer-label">الابتكار وريادة المشروعات</span>
+      <div class="status-dot"></div>
+    </div>
+  </div>
+
+</div><!-- /branches-grid -->
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-logo">قيم وحياة</div>
+  <div class="gold-divider" style="margin:1rem auto;"></div>
+  <p class="footer-text">منصة تفاعلية لاستكشاف القيم الإنسانية والحضارية</p>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  /* ── Image preview ── */
+  function triggerFile(slot) {
+    slot.querySelector('input[type="file"]').click();
+  }
+
+  function previewImg(input) {
+    const card = input.closest('.branch-card');
+    const preview = card.querySelector('.img-preview');
+    const slot = card.querySelector('.media-slot');
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      preview.src = e.target.result;
+      preview.style.display = 'block';
+      slot.style.display = 'none';
+      showToast('✅ تم تحميل الصورة بنجاح');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  /* ── Video preview ── */
+  function previewVideo(input) {
+    const card = input.closest('.branch-card');
+    const wrap = card.querySelector('.video-preview-wrap');
+    const iframe = wrap.querySelector('iframe');
+    const url = input.value.trim();
+    if (!url) { wrap.style.display = 'none'; return; }
+    const embedUrl = getEmbedUrl(url);
+    if (embedUrl) {
+      iframe.src = embedUrl;
+      wrap.style.display = 'block';
+    }
+  }
+
+  function getEmbedUrl(url) {
+    // YouTube
+    let m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
+    if (m) return `https://www.youtube.com/embed/${m[1]}`;
+    // Vimeo
+    m = url.match(/vimeo\.com\/(\d+)/);
+    if (m) return `https://player.vimeo.com/video/${m[1]}`;
+    return null;
+  }
+
+  /* ── Open link ── */
+  function openLink(id) {
+    const input = document.getElementById(id);
+    const url = input?.value.trim();
+    if (!url) { showToast('⚠️ أدخل رابطاً أولاً'); return; }
+    if (!url.startsWith('http')) { showToast('⚠️ الرجاء إدخال رابط صحيح يبدأ بـ https://'); return; }
+    window.open(url, '_blank');
+  }
+
+  /* ── Toast ── */
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  /* ── Scroll-based card reveal with IntersectionObserver ── */
+  const cards = document.querySelectorAll('.branch-card');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  cards.forEach((c, i) => {
+    c.style.opacity = '0';
+    c.style.transform = 'translateY(40px)';
+    c.style.transition = `opacity 0.6s ease ${i * 0.07}s, transform 0.6s cubic-bezier(0.34,1.56,0.64,1) ${i * 0.07}s, box-shadow 0.35s ease, border-color 0.35s ease`;
+    observer.observe(c);
+  });
+</script>
+</body>
+</html>
